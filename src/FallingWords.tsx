@@ -16,7 +16,6 @@ interface Word {
 
 interface FallingWordsProps {
   words: string[];
-  isActive: boolean;
 }
 
 export interface FallingWordsRef {
@@ -24,7 +23,7 @@ export interface FallingWordsRef {
 }
 
 const FallingWords = forwardRef<FallingWordsRef, FallingWordsProps>(
-  ({ words, isActive }, ref) => {
+  ({ words }, ref) => {
     const containerRef = useRef<HTMLDivElement>(null);
     const engineRef = useRef<Matter.Engine | null>(null);
     const worldRef = useRef<Matter.World | null>(null);

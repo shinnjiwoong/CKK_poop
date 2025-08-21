@@ -1,12 +1,10 @@
 // src/App.tsx
 import { useEffect, useState, useRef } from "react";
-import { auth, signInAnonymously } from "./lib/firebase";
 import PoopInput from "./PoopInput";
 import Toilet from "./toilet";
 import FallingWords from "./FallingWords";
 
 function App() {
-  const [uid, setUid] = useState<string | null>(null);
   const [fallingWords, setFallingWords] = useState<string[]>([]);
   const [isFalling, setIsFalling] = useState(false);
   const [backgroundTheme, setBackgroundTheme] = useState<
@@ -16,20 +14,6 @@ function App() {
     flushWords: () => void;
     getWordsHeight: () => number;
   } | null>(null);
-
-  useEffect(() => {
-    signInAnonymously(auth)
-      .then(() => {
-        const user = auth.currentUser;
-        if (user) {
-          setUid(user.uid);
-          console.log("✅ 익명 로그인 완료:", user.uid);
-        }
-      })
-      .catch((error) => {
-        console.error("❌ 로그인 실패:", error);
-      });
-  }, []);
 
   const handleWordsSubmit = (words: string[]) => {
     setFallingWords(words);
@@ -122,11 +106,7 @@ function App() {
 
       {/* Toilet과 FallingWords는 전체 화면에 배치 */}
       <Toilet onClick={handleToiletClick} />
-      <FallingWords
-        ref={fallingWordsRef}
-        words={fallingWords}
-        isActive={isFalling}
-      />
+      <FallingWords ref={fallingWordsRef} words={fallingWords} />
     </main>
   );
 }
