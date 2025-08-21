@@ -6,7 +6,6 @@ import FallingWords from "./FallingWords";
 
 function App() {
   const [fallingWords, setFallingWords] = useState<string[]>([]);
-  const [isFalling, setIsFalling] = useState(false);
   const [backgroundTheme, setBackgroundTheme] = useState<
     "normal" | "warning" | "danger"
   >("normal");
@@ -17,12 +16,6 @@ function App() {
 
   const handleWordsSubmit = (words: string[]) => {
     setFallingWords(words);
-    setIsFalling(true);
-
-    // 3초 후 애니메이션 중지 (하지만 단어들은 계속 모니터링)
-    setTimeout(() => {
-      setIsFalling(false);
-    }, 3000);
   };
 
   const handleToiletClick = () => {
